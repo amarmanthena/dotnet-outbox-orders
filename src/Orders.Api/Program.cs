@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using BuildingBlocks.Messaging;
 using Microsoft.EntityFrameworkCore;
 using OpenTelemetry.Resources;
@@ -12,6 +13,7 @@ builder.Services.AddScoped<OrderService>();
 builder.Services.AddKafkaMessaging<OrdersDbContext>(builder.Configuration);
 builder.Services.AddKafkaHandler<PaymentCompletedHandler>();
 builder.Services.AddProblemDetails();
+builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 builder.Services.AddOpenTelemetry()
     .ConfigureResource(r => r.AddService("orders-api"))

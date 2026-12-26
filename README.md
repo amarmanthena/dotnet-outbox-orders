@@ -1,5 +1,9 @@
 # dotnet-outbox-orders
 
+[![ci](https://github.com/amarmanthena/dotnet-outbox-orders/actions/workflows/ci.yml/badge.svg)](https://github.com/amarmanthena/dotnet-outbox-orders/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/amarmanthena/dotnet-outbox-orders)](https://github.com/amarmanthena/dotnet-outbox-orders/releases)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Two .NET 8 services that talk only through Kafka and never lose or duplicate an event, using the
 transactional outbox on the way out and an idempotent inbox on the way in.
 
@@ -22,6 +26,9 @@ sequenceDiagram
     K->>O: PaymentCompleted
     O->>ODB: mark order Paid + inbox row
 ```
+
+> **See it as part of a whole system:** the [end-to-end demo](https://github.com/amarmanthena/cdc-order-pipeline/tree/main/e2e)
+> runs these services with a legacy SQL Server, change data capture and dbt, all in one `docker compose`.
 
 ## Why this exists
 
